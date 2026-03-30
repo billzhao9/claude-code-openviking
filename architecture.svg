@@ -1,0 +1,245 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 850" font-family="'Times New Roman', serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#475569"/>
+    </marker>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#3b82f6"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#22c55e"/>
+    </marker>
+    <marker id="arrow-orange" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#f97316"/>
+    </marker>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fafbff"/>
+      <stop offset="100%" stop-color="#f0f4ff"/>
+    </linearGradient>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="1" dy="2" stdDeviation="3" flood-color="#00000018"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1100" height="850" fill="url(#bg)" rx="12"/>
+
+  <!-- Title -->
+  <text x="550" y="38" text-anchor="middle" font-size="22" font-weight="bold" fill="#1e293b">claude-code-openviking v0.2.0 — Tiered Memory Architecture</text>
+  <text x="550" y="58" text-anchor="middle" font-size="13" fill="#64748b" font-family="SimSun, serif">分层记忆召回架构</text>
+
+  <!-- ==================== -->
+  <!-- Claude Code Client   -->
+  <!-- ==================== -->
+  <rect x="30" y="80" width="250" height="130" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="155" y="102" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d4ed8">Claude Code</text>
+  <line x1="50" y1="110" x2="260" y2="110" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="155" y="130" text-anchor="middle" font-size="12" fill="#475569">UserPromptSubmit</text>
+  <text x="155" y="148" text-anchor="middle" font-size="11" fill="#64748b">→ auto-recall.cjs</text>
+  <text x="155" y="170" text-anchor="middle" font-size="12" fill="#475569">Stop (async)</text>
+  <text x="155" y="188" text-anchor="middle" font-size="11" fill="#64748b">→ auto-capture.cjs</text>
+
+  <!-- ==================== -->
+  <!-- Auto-Recall Hook     -->
+  <!-- ==================== -->
+  <rect x="350" y="80" width="380" height="200" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="540" y="102" text-anchor="middle" font-size="15" font-weight="bold" fill="#16a34a">auto-recall.cjs</text>
+  <text x="540" y="118" text-anchor="middle" font-size="11" fill="#64748b" font-family="SimSun, serif">分层记忆召回引擎</text>
+  <line x1="370" y1="125" x2="710" y2="125" stroke="#bbf7d0" stroke-width="1"/>
+
+  <!-- Step 1: Split Search -->
+  <rect x="370" y="135" width="160" height="55" rx="6" fill="#dcfce7" stroke="#86efac" stroke-width="1"/>
+  <text x="450" y="153" text-anchor="middle" font-size="11" font-weight="bold" fill="#166534">1. Split-Space Search</text>
+  <text x="450" y="168" text-anchor="middle" font-size="10" fill="#475569">viking://user/memories</text>
+  <text x="450" y="181" text-anchor="middle" font-size="10" fill="#475569">viking://agent/memories</text>
+
+  <!-- Step 2: Merge + Score -->
+  <rect x="550" y="135" width="160" height="55" rx="6" fill="#dcfce7" stroke="#86efac" stroke-width="1"/>
+  <text x="630" y="153" text-anchor="middle" font-size="11" font-weight="bold" fill="#166534">2. Merge + Rank</text>
+  <text x="630" y="168" text-anchor="middle" font-size="10" fill="#475569">dedup by URI</text>
+  <text x="630" y="181" text-anchor="middle" font-size="10" fill="#475569">score ≥ 0.15 filter</text>
+
+  <!-- Step 3: Tiered Inject -->
+  <rect x="370" y="200" width="340" height="65" rx="6" fill="#bbf7d0" stroke="#4ade80" stroke-width="1"/>
+  <text x="540" y="218" text-anchor="middle" font-size="11" font-weight="bold" fill="#166534">3. Tiered Injection</text>
+  <text x="540" y="235" text-anchor="middle" font-size="10" fill="#475569">Top-3 → L1 overview (≤ 1200 chars)  |  Rest → L0 abstract (≤ 200 chars)</text>
+  <text x="540" y="255" text-anchor="middle" font-size="10" font-style="italic" fill="#166534" font-family="'Cambria Math', 'Times New Roman', serif">T<tspan font-size="7" dy="3">budget</tspan><tspan dy="-3"> = 2000 tokens,  T</tspan><tspan font-size="7" dy="3">est</tspan><tspan dy="-3"> = ⌈ len(text) / 4 ⌉</tspan></text>
+
+  <!-- Arrow: Claude → Recall -->
+  <line x1="280" y1="140" x2="348" y2="140" stroke="#3b82f6" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <text x="314" y="133" text-anchor="middle" font-size="9" fill="#3b82f6">prompt</text>
+
+  <!-- ==================== -->
+  <!-- Auto-Capture Hook    -->
+  <!-- ==================== -->
+  <rect x="350" y="310" width="380" height="140" rx="10" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="540" y="332" text-anchor="middle" font-size="15" font-weight="bold" fill="#ea580c">auto-capture.cjs</text>
+  <text x="540" y="348" text-anchor="middle" font-size="11" fill="#64748b" font-family="SimSun, serif">智能捕获过滤器</text>
+  <line x1="370" y1="355" x2="710" y2="355" stroke="#fed7aa" stroke-width="1"/>
+
+  <!-- Quality Gates -->
+  <rect x="370" y="365" width="165" height="70" rx="6" fill="#ffedd5" stroke="#fdba74" stroke-width="1"/>
+  <text x="452" y="383" text-anchor="middle" font-size="11" font-weight="bold" fill="#9a3412">Quality Gates</text>
+  <text x="452" y="400" text-anchor="middle" font-size="10" fill="#475569" font-family="SimSun, serif">轮次 ≥ 2 (MIN_TURNS)</text>
+  <text x="452" y="415" text-anchor="middle" font-size="10" fill="#475569" font-family="SimSun, serif">助手回复 ≥ 50 chars</text>
+  <text x="452" y="428" text-anchor="middle" font-size="10" fill="#64748b">skip commands, punctuation</text>
+
+  <!-- Session Commit -->
+  <rect x="555" y="365" width="155" height="70" rx="6" fill="#ffedd5" stroke="#fdba74" stroke-width="1"/>
+  <text x="632" y="383" text-anchor="middle" font-size="11" font-weight="bold" fill="#9a3412">Session Commit</text>
+  <text x="632" y="400" text-anchor="middle" font-size="10" fill="#475569">POST /sessions/{id}/</text>
+  <text x="632" y="413" text-anchor="middle" font-size="10" fill="#475569">  messages + commit</text>
+  <text x="632" y="428" text-anchor="middle" font-size="10" fill="#64748b">wait=false (async)</text>
+
+  <!-- Arrow: Claude → Capture -->
+  <line x1="200" y1="210" x2="200" y2="370" stroke="#f97316" stroke-width="1.5" stroke-dasharray="6,3"/>
+  <line x1="200" y1="370" x2="348" y2="370" stroke="#f97316" stroke-width="1.5" marker-end="url(#arrow-orange)"/>
+  <text x="210" y="300" font-size="9" fill="#f97316">Stop hook</text>
+  <text x="210" y="312" font-size="9" fill="#f97316">(async)</text>
+
+  <!-- ==================== -->
+  <!-- OpenViking Server    -->
+  <!-- ==================== -->
+  <rect x="800" y="80" width="270" height="370" rx="10" fill="#faf5ff" stroke="#c4b5fd" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="935" y="102" text-anchor="middle" font-size="15" font-weight="bold" fill="#7c3aed">OpenViking Server</text>
+  <text x="935" y="118" text-anchor="middle" font-size="11" fill="#64748b" font-family="SimSun, serif">远程上下文数据库</text>
+  <line x1="820" y1="125" x2="1050" y2="125" stroke="#ddd6fe" stroke-width="1"/>
+
+  <!-- API Endpoints -->
+  <rect x="820" y="135" width="230" height="50" rx="6" fill="#ede9fe" stroke="#c4b5fd" stroke-width="1"/>
+  <text x="935" y="155" text-anchor="middle" font-size="11" font-weight="bold" fill="#5b21b6">Search API</text>
+  <text x="935" y="172" text-anchor="middle" font-size="10" fill="#475569">POST /api/v1/search/find</text>
+
+  <!-- Memory Tiers -->
+  <rect x="820" y="200" width="230" height="105" rx="6" fill="#ede9fe" stroke="#c4b5fd" stroke-width="1"/>
+  <text x="935" y="220" text-anchor="middle" font-size="11" font-weight="bold" fill="#5b21b6">Context Layers</text>
+  <text x="935" y="220" text-anchor="middle" font-size="11" font-weight="bold" fill="#5b21b6">Context Layers</text>
+
+  <!-- L0 -->
+  <rect x="835" y="230" width="62" height="30" rx="4" fill="#c4b5fd" stroke="#a78bfa" stroke-width="1"/>
+  <text x="866" y="248" text-anchor="middle" font-size="10" font-weight="bold" fill="white">L0</text>
+  <text x="866" y="272" text-anchor="middle" font-size="9" fill="#6b21a8">~100 tok</text>
+  <text x="866" y="284" text-anchor="middle" font-size="8" fill="#7c3aed" font-family="SimSun, serif">摘要</text>
+
+  <!-- L1 -->
+  <rect x="907" y="230" width="62" height="30" rx="4" fill="#a78bfa" stroke="#8b5cf6" stroke-width="1"/>
+  <text x="938" y="248" text-anchor="middle" font-size="10" font-weight="bold" fill="white">L1</text>
+  <text x="938" y="272" text-anchor="middle" font-size="9" fill="#6b21a8">~2k tok</text>
+  <text x="938" y="284" text-anchor="middle" font-size="8" fill="#7c3aed" font-family="SimSun, serif">概要</text>
+
+  <!-- L2 -->
+  <rect x="979" y="230" width="62" height="30" rx="4" fill="#8b5cf6" stroke="#7c3aed" stroke-width="1"/>
+  <text x="1010" y="248" text-anchor="middle" font-size="10" font-weight="bold" fill="white">L2</text>
+  <text x="1010" y="272" text-anchor="middle" font-size="9" fill="#6b21a8">Full</text>
+  <text x="1010" y="284" text-anchor="middle" font-size="8" fill="#7c3aed" font-family="SimSun, serif">详情</text>
+
+  <!-- Memory Spaces -->
+  <rect x="820" y="300" width="230" height="65" rx="6" fill="#ede9fe" stroke="#c4b5fd" stroke-width="1"/>
+  <text x="935" y="320" text-anchor="middle" font-size="11" font-weight="bold" fill="#5b21b6">Memory Spaces</text>
+  <text x="935" y="338" text-anchor="middle" font-size="10" fill="#475569">viking://user/memories</text>
+  <text x="935" y="353" text-anchor="middle" font-size="10" fill="#475569">viking://agent/memories</text>
+
+  <!-- Session API -->
+  <rect x="820" y="380" width="230" height="50" rx="6" fill="#ede9fe" stroke="#c4b5fd" stroke-width="1"/>
+  <text x="935" y="400" text-anchor="middle" font-size="11" font-weight="bold" fill="#5b21b6">Session API</text>
+  <text x="935" y="417" text-anchor="middle" font-size="10" fill="#475569">POST /sessions/{id}/commit</text>
+
+  <!-- Arrows: Recall → Server -->
+  <line x1="730" y1="160" x2="818" y2="160" stroke="#22c55e" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <text x="774" y="153" text-anchor="middle" font-size="9" fill="#22c55e">find × 3</text>
+
+  <!-- Arrow: Server → Recall (results) -->
+  <line x1="818" y1="180" x2="730" y2="180" stroke="#22c55e" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrow-green)"/>
+  <text x="774" y="195" text-anchor="middle" font-size="9" fill="#22c55e">scored items</text>
+
+  <!-- Arrow: Capture → Server -->
+  <line x1="730" y1="400" x2="818" y2="400" stroke="#f97316" stroke-width="1.8" marker-end="url(#arrow-orange)"/>
+  <text x="774" y="393" text-anchor="middle" font-size="9" fill="#f97316">commit</text>
+
+  <!-- Arrow: Recall → Claude (inject) -->
+  <line x1="350" y1="250" x2="155" y2="250" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="155" y1="250" x2="155" y2="212" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <text x="250" y="243" text-anchor="middle" font-size="9" fill="#3b82f6">additionalContext</text>
+
+  <!-- ==================== -->
+  <!-- Formula Box          -->
+  <!-- ==================== -->
+  <rect x="30" y="500" width="520" height="175" rx="10" fill="#fff" stroke="#cbd5e1" stroke-width="1" filter="url(#shadow)"/>
+  <text x="290" y="525" text-anchor="middle" font-size="14" font-weight="bold" fill="#334155">Token Budget Allocation</text>
+  <text x="290" y="541" text-anchor="middle" font-size="11" fill="#64748b" font-family="SimSun, serif">令牌预算分配公式</text>
+  <line x1="50" y1="548" x2="530" y2="548" stroke="#e2e8f0" stroke-width="1"/>
+
+  <text x="60" y="575" font-size="12" fill="#334155" font-family="'Cambria Math', 'Times New Roman', serif">
+    <tspan font-style="italic">T</tspan><tspan font-size="9" dy="3">total</tspan><tspan dy="-3"> = 2000 tokens (fixed budget)</tspan>
+  </text>
+  <text x="60" y="600" font-size="12" fill="#334155" font-family="'Cambria Math', 'Times New Roman', serif">
+    <tspan font-style="italic">T</tspan><tspan font-size="9" dy="3">L1</tspan><tspan dy="-3"> = min(3, |candidates|) × avg(300) ≈ 900 tokens</tspan>
+  </text>
+  <text x="60" y="625" font-size="12" fill="#334155" font-family="'Cambria Math', 'Times New Roman', serif">
+    <tspan font-style="italic">T</tspan><tspan font-size="9" dy="3">L0</tspan><tspan dy="-3"> = (</tspan><tspan font-style="italic">T</tspan><tspan font-size="9" dy="3">total</tspan><tspan dy="-3"> − </tspan><tspan font-style="italic">T</tspan><tspan font-size="9" dy="3">L1</tspan><tspan dy="-3">) / avg(50) ≈ 22 slots</tspan>
+  </text>
+  <text x="60" y="650" font-size="12" fill="#334155" font-family="'Cambria Math', 'Times New Roman', serif">
+    <tspan font-style="italic">N</tspan><tspan font-size="9" dy="3">memories</tspan><tspan dy="-3"> = 3 + 22 = </tspan><tspan font-weight="bold" fill="#16a34a">25 memories</tspan><tspan>  (was 6 in v0.1.0)</tspan>
+  </text>
+  <text x="60" y="668" font-size="10" fill="#64748b" font-family="'Cambria Math', 'Times New Roman', serif">
+    Token estimator:  <tspan font-style="italic">T</tspan><tspan font-size="8" dy="2">est</tspan><tspan dy="-2">(text) = ⌈ len(text) / 4 ⌉</tspan>
+  </text>
+
+  <!-- ==================== -->
+  <!-- Comparison Box       -->
+  <!-- ==================== -->
+  <rect x="580" y="500" width="490" height="175" rx="10" fill="#fff" stroke="#cbd5e1" stroke-width="1" filter="url(#shadow)"/>
+  <text x="825" y="525" text-anchor="middle" font-size="14" font-weight="bold" fill="#334155">v0.1.0 → v0.2.0 Comparison</text>
+  <text x="825" y="541" text-anchor="middle" font-size="11" fill="#64748b" font-family="SimSun, serif">版本对比</text>
+  <line x1="600" y1="548" x2="1050" y2="548" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Table Header -->
+  <text x="700" y="570" text-anchor="middle" font-size="11" font-weight="bold" fill="#64748b">Metric</text>
+  <text x="840" y="570" text-anchor="middle" font-size="11" font-weight="bold" fill="#ef4444">v0.1.0</text>
+  <text x="970" y="570" text-anchor="middle" font-size="11" font-weight="bold" fill="#22c55e">v0.2.0</text>
+  <line x1="600" y1="577" x2="1050" y2="577" stroke="#e2e8f0" stroke-width="0.5"/>
+
+  <!-- Row 1 -->
+  <text x="700" y="595" text-anchor="middle" font-size="11" fill="#475569">Memories recalled</text>
+  <text x="840" y="595" text-anchor="middle" font-size="11" fill="#ef4444">6</text>
+  <text x="970" y="595" text-anchor="middle" font-size="11" font-weight="bold" fill="#22c55e">~25</text>
+
+  <!-- Row 2 -->
+  <text x="700" y="615" text-anchor="middle" font-size="11" fill="#475569">Content level</text>
+  <text x="840" y="615" text-anchor="middle" font-size="11" fill="#ef4444">L2 only</text>
+  <text x="970" y="615" text-anchor="middle" font-size="11" font-weight="bold" fill="#22c55e">L0 + L1</text>
+
+  <!-- Row 3 -->
+  <text x="700" y="635" text-anchor="middle" font-size="11" fill="#475569">Search spaces</text>
+  <text x="840" y="635" text-anchor="middle" font-size="11" fill="#ef4444">global</text>
+  <text x="970" y="635" text-anchor="middle" font-size="11" font-weight="bold" fill="#22c55e">user + agent + global</text>
+
+  <!-- Row 4 -->
+  <text x="700" y="655" text-anchor="middle" font-size="11" fill="#475569">Capture filter</text>
+  <text x="840" y="655" text-anchor="middle" font-size="11" fill="#ef4444">none</text>
+  <text x="970" y="655" text-anchor="middle" font-size="11" font-weight="bold" fill="#22c55e">smart gates</text>
+
+  <!-- Row 5 -->
+  <text x="700" y="675" text-anchor="middle" font-size="11" fill="#475569">Token budget</text>
+  <text x="840" y="675" text-anchor="middle" font-size="11" fill="#64748b">2000</text>
+  <text x="970" y="675" text-anchor="middle" font-size="11" fill="#64748b">2000 (same)</text>
+
+  <!-- ==================== -->
+  <!-- Data Flow Legend      -->
+  <!-- ==================== -->
+  <rect x="30" y="700" width="1040" height="60" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="60" y="735" font-size="12" font-weight="bold" fill="#334155">Data Flow:</text>
+
+  <line x1="150" y1="730" x2="190" y2="730" stroke="#3b82f6" stroke-width="2"/>
+  <text x="200" y="735" font-size="11" fill="#3b82f6">Recall path (UserPromptSubmit → inject)</text>
+
+  <line x1="470" y1="730" x2="510" y2="730" stroke="#f97316" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="520" y="735" font-size="11" fill="#f97316">Capture path (Stop → commit, async)</text>
+
+  <line x1="790" y1="730" x2="830" y2="730" stroke="#22c55e" stroke-width="2"/>
+  <text x="840" y="735" font-size="11" fill="#22c55e">Server API calls</text>
+
+  <!-- Footer -->
+  <text x="550" y="810" text-anchor="middle" font-size="11" fill="#94a3b8">claude-code-openviking — github.com/billzhao9/claude-code-openviking</text>
+  <text x="550" y="830" text-anchor="middle" font-size="10" fill="#94a3b8">npm: claude-code-openviking@0.2.0 | License: MIT | Author: Bill Zhao</text>
+</svg>

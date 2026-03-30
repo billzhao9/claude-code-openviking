@@ -32,7 +32,7 @@ The recall system now leverages OpenViking's native L0/L1/L2 context layers:
 ### Quick Start
 
 ```bash
-npx claude-openviking
+npx claude-code-openviking
 ```
 
 You'll be asked for your OpenViking server URL and API key. That's it.
@@ -40,7 +40,7 @@ You'll be asked for your OpenViking server URL and API key. That's it.
 ### Non-Interactive
 
 ```bash
-npx claude-openviking --url http://your-server:1933 --key your-api-key
+npx claude-code-openviking --url http://your-server:1933 --key your-api-key
 ```
 
 ### What Gets Installed
@@ -91,7 +91,7 @@ All settings use environment variables (with defaults from setup):
 ### Uninstall
 
 ```bash
-npx claude-openviking --uninstall
+npx claude-code-openviking --uninstall
 ```
 
 Removes hooks and settings entries. MCP config (`.mcp.json`) left for manual cleanup.
@@ -135,7 +135,7 @@ MIT
 ### 快速安装
 
 ```bash
-npx claude-openviking
+npx claude-code-openviking
 ```
 
 输入 OpenViking 服务器地址和 API key 即可。
@@ -143,7 +143,7 @@ npx claude-openviking
 ### 非交互安装
 
 ```bash
-npx claude-openviking --url http://your-server:1933 --key your-api-key
+npx claude-code-openviking --url http://your-server:1933 --key your-api-key
 ```
 
 ### 安装了什么
@@ -173,7 +173,7 @@ OpenViking 提取并存储记忆，供未来召回
 ### 卸载
 
 ```bash
-npx claude-openviking --uninstall
+npx claude-code-openviking --uninstall
 ```
 
 ### 作者
