@@ -1,0 +1,24 @@
+{
+  "name": "claude-code-openviking",
+  "version": "0.2.0",
+  "description": "OpenViking long-term memory integration for Claude Code — auto-recall, auto-capture, and MCP tools",
+  "author": {
+    "name": "Bill Zhao",
+    "email": "zhaodibill@gmail.com",
+    "url": "https://www.linkedin.com/in/billzhaodi/"
+  },
+  "license": "MIT",
+  "bin": {
+    "openviking-claude-code": "bin/setup.cjs"
+  },
+  "files": [
+    "hooks/*.cjs",
+    "bin/*.cjs",
+    "README.md"
+  ],
+  "keywords": ["claude-code", "openviking", "memory", "mcp", "auto-recall", "long-term-memory"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/billzhao9/claude-openviking"
+  }
+}
